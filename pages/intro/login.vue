@@ -66,6 +66,15 @@ const goToNext = () => {
             @keyup.enter="goToNext"
         />
 
+        <!-- Demo helper: login is simulated, so any 11 digit number works.
+             The button fills one in for visitors trying out the demo. -->
+        <p class="text-xs text-gray-500">
+          Demo only, any 11 digit number works.
+          <button type="button" class="text-green-600 underline ml-1" @click="mobile = '07012345678'">
+            Use demo number
+          </button>
+        </p>
+
         <!-- Error message -->
         <p class="text-red-500 text-xs FiraCode-Retina">{{error}}</p>
 

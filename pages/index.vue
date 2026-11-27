@@ -1,12 +1,15 @@
 <script setup lang="ts">
 const router = useRouter();
+let timer: ReturnType<typeof setTimeout> | undefined;
 // Use onMounted hook to perform an action after the component is mounted
 onMounted(async () => {
   // Execute router navigation after a delay
-  setTimeout(() => {
+  timer = setTimeout(() => {
     router.push({ path: "/starter" });
   }, 2000); // Wait for 2000 milliseconds (2 seconds) before navigating
 });
+// Cancel the redirect if the splash screen is closed early
+onBeforeUnmount(() => clearTimeout(timer));
 </script>
 <template>
   <div class="pageBG w-screen h-screen flex flex-col items-start">

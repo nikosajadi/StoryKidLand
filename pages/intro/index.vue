@@ -31,11 +31,16 @@ const goToNext = () => {
     </div>
   </div>
    
-    <!-- Button for navigation to next step -->   
-    <div @click="goToNext" class="FiraCode-Medium flex justify-center text-white w-screen text-center absolute bottom-10 z-50">
+    <!-- Button for navigation to next step -->
+    <div @click="goToNext" class="FiraCode-Medium flex justify-center text-white w-screen text-center absolute bottom-20 z-50">
       <div class="bg-green-500 text-white px-10 py-3 mx-5 rounded-lg w-full  text-center tracking-tight">
         <span>Sign In the story world</span>
       </div>
+    </div>
+
+    <!-- Shortcut for demo visitors: skip the simulated login and go to home -->
+    <div class="w-screen text-center absolute bottom-8 z-50">
+      <nuxt-link to="/home" class="text-sm text-gray-500 underline">Just looking? Skip to the demo</nuxt-link>
     </div>
   </div>
 </template>

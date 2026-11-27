@@ -42,6 +42,11 @@ const goToNext = () => {
   }
 };
 
+// Fill all five boxes with a demo code (login is simulated)
+const fillDemoCode = () => {
+  otp.value = { num1: '1', num2: '2', num3: '3', num4: '4', num5: '5' };
+};
+
 // Function to navigate back to the previous page
 const goToBack = () => {
   router.push({ path: "/intro/login" }); // Navigate back to the login page
@@ -110,6 +115,15 @@ const goToBack = () => {
             v-model="otp.num5"/>
         </div>
 
+        <!-- Demo helper: no SMS is really sent, any 5 digits work.
+             The button fills in a code for visitors trying out the demo. -->
+        <p class="text-xs text-gray-500">
+          Demo only, no SMS is sent. Type any 5 digits.
+          <button type="button" class="text-green-600 underline ml-1" @click="fillDemoCode">
+            Fill demo code
+          </button>
+        </p>
+
         <!-- Error message -->
         <p class="text-red-500 text-xs FiraCode-Retina">{{error}}</p>
 
@@ -118,7 +132,7 @@ const goToBack = () => {
           <span>Validation ID check</span>
         </div>
         <div class="bg-gray-100 mt-2 py-3 px-10 w-full rounded-lg text-green-500 Estedad_FD_Light" @click="goToBack">
-          <span>Change your phon number</span>
+          <span>Change your phone number</span>
         </div>
 
       </div>

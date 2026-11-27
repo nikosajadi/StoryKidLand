@@ -2,3 +2,10 @@
 html,body {
     direction: ltr;
 }
+
+/* Explicit white page background. Without it the page is transparent and
+   some browsers in dark mode show a black canvas behind the app. */
+html,body {
+    background-color: #fff;
+    color-scheme: light;
+}

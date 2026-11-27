@@ -1,51 +1,63 @@
 # StoryKidLand
 
-**StoryKidLand** is a fun and interactive application aimed at children, offering them a platform to explore various stories through an engaging and intuitive interface.
+A mobile app prototype for a children's story platform. Kids and parents can explore stories, follow friends in the "Dailies" row and share their own stories.
 
-## Features
-- Explore a variety of stories for children.
-- Interactive and easy-to-use interface.
-- Mobile-friendly design.
-- Categories for different types of stories (e.g., fairy tales, educational, etc.).
+**Live demo:** _coming soon_
 
-## Technology Stack
-- **Nuxt.js**: A powerful framework for building server-side rendered Vue.js applications.
-- **TypeScript**: Provides static typing to ensure better code quality.
-- **Tailwind CSS**: For responsive and modern styling.
+![StoryKidLand on desktop: project info on the left, the app in a phone frame on the right](docs/screenshot.jpg)
 
-## Installation and Setup
+## Trying the demo
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/nikosajadi/StoryKidLand.git
+The app is built for phones. If you open it on a laptop you get a small showcase page with the app running inside a phone frame. On a phone it runs full screen.
 
+Login is only simulated, so there's no real SMS or account:
 
-# Nuxt 3 Minimal Starter
+- any 11 digit phone number works (or tap **Use demo number**)
+- any 5 digit code works (or tap **Fill demo code**)
+- or tap **Skip to the demo** on the intro screen to go straight to home
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+## What's in it
 
-## Setup
+- Splash screen and two onboarding steps
+- Phone login, code check and sign up pages with simple form checks
+- Home page with a swipeable "Dailies" row (Swiper) and a book showcase
+- Fixed bottom navigation bar and blur page transitions
+- Desktop showcase page that loads the app in a phone-sized iframe
 
-Make sure to install the dependencies:
+## Tech
+
+- Nuxt 3 and Vue 3 (`<script setup>`)
+- TypeScript
+- Tailwind CSS and Nuxt UI
+- Swiper
+- Built as a static site with `nuxt generate`
+
+## Running it locally
+
+You need Node 18 or newer and pnpm.
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+pnpm dev          # dev server on http://localhost:3000
+pnpm generate     # static build in .output/public
 ```
 
-## Development Server
+## Project structure
 
-Start the development server on `http://localhost:3000`:
+```
+pages/            one file per screen (splash, starter, intro/*, home)
+components/       home page parts and the bottom navbar
+layouts/          default layout and "main" layout with the navbar
+plugins/          registers Swiper components
+public/           images, fonts and global css
+app.vue           app shell, also the desktop showcase
+```
 
+## Deploying
 
+It's a fully static site, so any static host works. On Vercel or Netlify the settings are:
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- build command: `pnpm generate`
+- output folder: `.output/public`
+
+Vercel picks up Nuxt on its own, so importing the repo is usually enough.

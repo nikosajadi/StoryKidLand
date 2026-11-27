@@ -1,27 +1,24 @@
 <script setup>
-
+// Book showcase on the home page.
+// Covers are 640px WebP files (resized from the original 1280px PNGs) so the
+// home page loads fast.
+const books = [
+  { cover: '/img/books/13.webp', label: 'Most popular book of the week', title: 'Bring the smiles back' },
+  { cover: '/img/books/12.webp', label: 'New this week', title: 'Labor day' },
+  { cover: '/img/books/14.webp', label: 'Editor\'s pick', title: 'Back to school party' },
+]
 </script>
 <template>
-<div class="w-screen h-auto flex flex-col px-8">
-    <div class="flex flex-col  justify-content-center  text-center bg-yellow-100 align-center text-sky-800 w-full rounded-lg">
-        <img src="/img/books/13.png" alt="bookcover" class="rounded-xl "/>
-        <p class=" font-semibold">Most popular book of the week</p>
-        <p class=" font-light text-x ">Bring the smiles back</p>
-
+<div class="w-screen h-auto flex flex-col gap-4 px-8">
+    <div
+        v-for="book in books"
+        :key="book.title"
+        class="flex flex-col text-center bg-yellow-100 text-sky-800 w-full rounded-lg pb-3"
+    >
+        <img :src="book.cover" :alt="book.title" class="rounded-xl" loading="lazy" />
+        <p class="font-semibold">{{ book.label }}</p>
+        <p class="font-light">{{ book.title }}</p>
     </div>
-    <div class="flex flex-col  justify-content-center  text-center bg-yellow-100 align-center text-sky-800 w-full rounded-lg">
-        <img src="/img/books/12.png" alt="bookcover" class="rounded-xl "/>
-        <p class=" font-semibold">Most popular book of the week</p>
-        <p class=" font-light text-x ">Labor day</p>
-
-    </div>
-    <div class="flex flex-col  justify-content-center  text-center bg-yellow-100 align-center text-sky-800 w-full rounded-lg">
-        <img src="/img/books/14.png" alt="bookcover" class="rounded-xl "/>
-        <p class=" font-semibold">Most popular book of the week</p>
-        <p class=" font-light text-x ">Back to school party</p>
-
-    </div>
-    
 </div>
 </template>
 <style>
