@@ -2,7 +2,7 @@
 
 A mobile app prototype for a children's story platform. Kids and parents can explore stories, follow friends in the "Dailies" row and share their own stories.
 
-**Live demo:** _coming soon_
+**Live demo:** https://story-kid-land.vercel.app
 
 ![StoryKidLand on desktop: project info on the left, the app in a phone frame on the right](docs/screenshot.jpg)
 
