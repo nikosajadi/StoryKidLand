@@ -60,7 +60,7 @@ const openInFrame = (path: string) => {
         <ul class="mt-6 space-y-2 text-gray-600">
           <li>• Splash screen and onboarding steps</li>
           <li>• Phone login with a code check and sign up (simulated, no backend)</li>
-          <li>• Home feed with a swipeable "Dailies" row and book showcase</li>
+          <li>• Home feed with a swipeable "Dailies" row, English and Swedish book shelves and featured books</li>
           <li>• Page transitions and a fixed bottom navigation bar</li>
         </ul>
 

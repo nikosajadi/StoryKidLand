@@ -10,6 +10,7 @@ const books = [
 </script>
 <template>
 <div class="w-screen h-auto flex flex-col gap-4 px-8">
+    <p class="FiraCode-SemiBold text-slate-700 -mx-3">Featured</p>
     <div
         v-for="book in books"
         :key="book.title"

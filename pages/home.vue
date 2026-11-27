@@ -1,5 +1,6 @@
 <script setup lang="ts">
-// Home page: header, the "Dailies" swiper and the book showcase.
+// Home page: header, the "Dailies" swiper, the book shelves (one row per
+// series) and the featured book showcase.
 // Uses the "main" layout, which adds the bottom navbar.
  import BgPattern from "~/components/home/bg-pattern.vue";
 definePageMeta({ layout: 'main'})
@@ -11,6 +12,7 @@ definePageMeta({ layout: 'main'})
       <BgPattern/>
       <HomeHeader/>
       <HomeDaily/>
+      <HomeShelf/>
       <HomeVitrin/>
     </div>
   </template>

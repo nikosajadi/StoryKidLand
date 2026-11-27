@@ -20,7 +20,7 @@ Login is only simulated, so there's no real SMS or account:
 
 - Splash screen and two onboarding steps
 - Phone login, code check and sign up pages with simple form checks
-- Home page with a swipeable "Dailies" row (Swiper) and a book showcase
+- Home page with a swipeable "Dailies" row (Swiper), an English and a Swedish book shelf and a featured books section. The shelf covers are simple SVG drawings made for this project.
 - Fixed bottom navigation bar and blur page transitions
 - Desktop showcase page that loads the app in a phone-sized iframe
 
@@ -46,7 +46,7 @@ pnpm generate     # static build in .output/public
 
 ```
 pages/            one file per screen (splash, starter, intro/*, home)
-components/       home page parts and the bottom navbar
+components/       home page parts (header, dailies, shelves, featured) and the bottom navbar
 layouts/          default layout and "main" layout with the navbar
 plugins/          registers Swiper components
 public/           images, fonts and global css
